@@ -1,25 +1,55 @@
-import React from "react";
-import { useLocation } from "react-router-dom";
+import React, { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import './CartPage.css';
 
 function CartPage() {
-  const location = useLocation();
-  const cartItems = location.state?.cart || [];
+  const [cartItems, setCartItems] = useState([]);
+
+  useEffect(() => {
+    // Load cart from localStorage
+    const savedCart = JSON.parse(localStorage.getItem("cartItems")) || [];
+    setCartItems(savedCart);
+  }, []);
 
   return (
-    <div className="cart-page">
+    <div className="cart-page" style={{ padding: "20px" }}>
       <h1>Cart Items</h1>
+
       {cartItems.length === 0 ? (
-        <p>Your cart is empty.</p>
+        <div>
+          <p>Your cart is empty.</p>
+          <Link to="/">Go Back to Products</Link>
+        </div>
       ) : (
-        <ul>
-          {cartItems.map((item, index) => (
-            <li key={index}>
-              <img src={item.image} alt={item.title} style={{ width: "80px" }} />
-              <h3>{item.title}</h3>
-              <p>₹{(item.price * 83).toFixed(2)}</p>
-            </li>
-          ))}
-        </ul>
+        <div>
+          <ul style={{ listStyle: "none", padding: 0 }}>
+            {cartItems.map((item, index) => (
+              <li
+                key={index}
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  marginBottom: "20px",
+                  borderBottom: "1px solid #ccc",
+                  paddingBottom: "10px",
+                }}
+              >
+                <img
+                  src={item.thumbnail} // thumbnail from DummyJSON
+                  alt={item.title}
+                  style={{ width: "80px", marginRight: "20px" }}
+                />
+                <div>
+                  <h3>{item.title}</h3>
+                  <p>₹{(item.price * 83).toFixed(2)}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <Link to="/">
+            <button style={{ padding: "10px 20px" }}>Continue Shopping</button>
+          </Link>
+        </div>
       )}
     </div>
   );

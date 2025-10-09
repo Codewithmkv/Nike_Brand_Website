@@ -11,12 +11,15 @@ function Login() {
   const handleLogin = async (e) => {
     e.preventDefault();
     console.log("Login button clicked");
+    console.log("Email bheja:", email);
+    console.log("Password bheja:", password);
 
     try {
-      const res = await fetch("https://reqres.in/api/login", {
+            const res = await fetch("https://reqres.in/api/login", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
+          "x-api-key": "reqres-free-v1"
         },
         body: JSON.stringify({ email, password }),
       });
@@ -29,7 +32,7 @@ function Login() {
       if (data.token) {
         localStorage.setItem("token", data.token);
         setMessage("Login successful!");
-        navigate("/products"); // 👈 login success ke baad redirect
+        navigate("/products"); 
       } else {
         setMessage("Invalid credentials!");
       }
